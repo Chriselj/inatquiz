@@ -765,7 +765,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const ancestors = round.taxon.ancestor_ids || [];
             const matches = data.results.filter(({ taxon }) =>
                 taxon.id !== round.taxon.id && !ancestors.includes(taxon.id)
-            ).slice(0, 5);
+            ).slice(0, 3);
             similarSpeciesStatus.textContent = matches.length
                 ? 'Often confused with this species in Orange County:'
                 : 'iNaturalist found no similar species in Orange County.';
