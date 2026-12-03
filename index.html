@@ -385,7 +385,7 @@
 
     <p id="speciesName" style="display: none;"></p>
     <div id="similarSpecies" hidden>
-        <button type="button" id="similarSpeciesButton">Show similar species in this area</button>
+        <button type="button" id="similarSpeciesButton">Show similar species in Orange County</button>
         <p id="similarSpeciesStatus" role="status"></p>
         <ul id="similarSpeciesResults" style="list-style-position: inside; padding-left: 0;" hidden></ul>
         <a id="similarSpeciesLink" target="_blank" rel="noopener noreferrer">View all similar species on iNaturalist</a>
@@ -454,6 +454,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
+    const orangeCountyPlaceId = '2738';
     const similarSpecies = document.getElementById('similarSpecies');
     const similarSpeciesButton = document.getElementById('similarSpeciesButton');
     const similarSpeciesStatus = document.getElementById('similarSpeciesStatus');
@@ -645,10 +646,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const customTaxonId = document.getElementById('taxonomy').value;
         const taxonId = customTaxonId || selectedCategory;
         const customPlaceId = document.getElementById('customPlace').value.trim();
-        const placeSelect = document.getElementById('place');
-        const placeId = customPlaceId || placeSelect.value || '183147';
-        const placeOption = Array.from(placeSelect.options).find(option => option.value === placeId);
-        const placeName = placeOption?.label || `iNaturalist place ${placeId}`;
+        const placeId = customPlaceId || document.getElementById('place').value || '183147';
 
         console.log('Category:', selectedCategory);
         console.log('Taxonomy ID:', customTaxonId);
@@ -708,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('imagesContainer').style.display = 'block';
         document.getElementById('quizForm').style.display = 'block';
         document.getElementById('quizForm').dataset.correctSpecies = observation.taxon.name;
-        quizRound = { taxon: observation.taxon, placeId, placeName };
+        quizRound = { taxon: observation.taxon };
         document.getElementById('quizForm').dataset.commonName = observation.taxon.preferred_common_name || 'No common name available';
         document.getElementById('quizForm').dataset.nativeStatus = useNativeSpecies ? 'native' : 'introduced';
 
@@ -759,7 +757,7 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             const data = await fetchINaturalist('identifications/similar_species', {
                 taxon_id: round.taxon.id,
-                place_id: round.placeId,
+                place_id: orangeCountyPlaceId,
                 verifiable: 'any'
             });
             if (round !== quizRound) return;
@@ -769,8 +767,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 taxon.id !== round.taxon.id && !ancestors.includes(taxon.id)
             ).slice(0, 5);
             similarSpeciesStatus.textContent = matches.length
-                ? `Often confused with this species in ${round.placeName}:`
-                : `iNaturalist found no similar species in ${round.placeName}.`;
+                ? 'Often confused with this species in Orange County:'
+                : 'iNaturalist found no similar species in Orange County.';
 
             for (const { taxon } of matches) {
                 const item = document.createElement('li');
