@@ -204,6 +204,17 @@
             margin-top: 8px;
         }
 
+        .id-help {
+            box-sizing: border-box;
+            width: auto;
+            max-width: 30rem;
+            margin: 8px 0 0;
+        }
+
+        .id-help p {
+            margin: 8px 0 0;
+        }
+
         /* Keep the quiz comfortable to use on phones without altering desktop layout. */
         @media (max-width: 700px) {
             html,
@@ -342,6 +353,11 @@
                 <br>
                 <label for="customPlace">Place ID (optional):</label>
                 <input type="text" id="customPlace" name="customPlace" inputmode="numeric" placeholder="Optional custom Place ID">
+                <details class="id-help">
+                    <summary>Where do I find these IDs?</summary>
+                    <p><strong>Taxonomy ID.</strong> <a href="https://www.inaturalist.org/taxa/search" target="_blank" rel="noopener noreferrer">Search iNaturalist taxa</a> and open the species or group you want. Copy the number after <code>/taxa/</code> in the address. For example, <code>/taxa/5206-Buteo-lineatus</code> gives you <strong>5206</strong>.</p>
+                    <p><strong>Place ID.</strong> <a href="https://www.inaturalist.org/places/search" target="_blank" rel="noopener noreferrer">Search iNaturalist places</a> and open the place you want. Copy the number after <code>/places/</code> in the address. If the address uses a name, open the place in Explore and look for the number after <code>place_id=</code>.</p>
+                </details>
             </div>
         </details>
         <br><br>
